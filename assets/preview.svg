@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <rect width="1200" height="640" rx="24" fill="#10120f"/>
+  <rect x="38" y="34" width="1124" height="572" rx="18" fill="#171a15" stroke="#30372a"/>
+  <rect x="65" y="62" width="34" height="34" rx="10" fill="#c5f36b"/>
+  <path d="M72 80h5l3-10 6 20 5-25 5 20 3-10h5" fill="none" stroke="#10120f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="84" fill="#edf1e8" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">WAVECRAFT.</text>
+  <text x="65" y="165" fill="#c5f36b" font-family="monospace" font-size="11" letter-spacing="2">PERSONAL AUDIO WORKSTATION / 001</text>
+  <text x="65" y="229" fill="#edf1e8" font-family="Arial,sans-serif" font-size="58" font-weight="600" letter-spacing="-3">Shape your <tspan fill="#c5f36b">sound.</tspan></text>
+  <rect x="65" y="265" width="500" height="125" rx="12" fill="#1d2119" stroke="#343d2c"/>
+  <text x="88" y="296" fill="#9bbd60" font-family="monospace" font-size="10" letter-spacing="2">01 / SOURCE</text>
+  <text x="88" y="327" fill="#edf1e8" font-family="Arial,sans-serif" font-size="20">Now playing</text>
+  <rect x="88" y="345" width="454" height="28" rx="5" fill="#272d21"/>
+  <text x="103" y="364" fill="#c5f36b" font-family="monospace" font-size="10">DROP AN AUDIO FILE OR CHOOSE A FILE</text>
+  <rect x="585" y="265" width="550" height="125" rx="12" fill="#1d2119" stroke="#343d2c"/>
+  <text x="608" y="296" fill="#9bbd60" font-family="monospace" font-size="10" letter-spacing="2">02 / ANALYSIS</text>
+  <text x="608" y="327" fill="#edf1e8" font-family="Arial,sans-serif" font-size="20">Frequency response</text>
+  <path d="M610 365 625 359 640 362 655 350 670 365 685 342 700 355 715 333 730 362 745 345 760 350 775 329 790 357 805 340 820 360 835 338 850 354 865 344 880 360 895 350 910 360 925 343 940 353 955 360 970 346 985 362 1000 353 1015 361 1030 349 1045 362 1060 354 1075 360 1090 355 1110 360" fill="none" stroke="#c5f36b" stroke-width="2"/>
+  <rect x="65" y="410" width="1070" height="165" rx="12" fill="#1d2119" stroke="#343d2c"/>
+  <text x="88" y="442" fill="#9bbd60" font-family="monospace" font-size="10" letter-spacing="2">03 / TONE SHAPING</text>
+  <text x="88" y="473" fill="#edf1e8" font-family="Arial,sans-serif" font-size="20">10-band equalizer</text>
+  <g stroke="#c5f36b" stroke-width="7" stroke-linecap="round">
+    <path d="M125 512v31M220 499v44M315 487v56M410 508v35M505 518v25M600 510v33M695 487v56M790 497v46M885 508v35M980 515v28"/>
+  </g>
+  <g fill="#aab29e" font-family="monospace" font-size="10" text-anchor="middle">
+    <text x="125" y="563">31</text><text x="220" y="563">62</text><text x="315" y="563">125</text><text x="410" y="563">250</text><text x="505" y="563">500</text><text x="600" y="563">1K</text><text x="695" y="563">2K</text><text x="790" y="563">4K</text><text x="885" y="563">8K</text><text x="980" y="563">16K</text>
+  </g>
+</svg>

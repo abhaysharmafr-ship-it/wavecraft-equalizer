@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10120f" />
+    <meta name="description" content="Shape your sound with Wavecraft, a local-first 10-band music equalizer and live spectrum analyser." />
+    <title>Wavecraft — Audio Equalizer</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#top" aria-label="Wavecraft home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M4 18.5h3.2l2.1-8 4.2 16 4.1-21 4.1 17 2.1-8H28" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">WAVECRAFT<span class="brand-dot">.</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="local-indicator"><span class="status-dot"></span> LOCAL AUDIO ENGINE</span>
+          <a class="github-link" href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">GITHUB <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="intro">
+          <div>
+            <p class="eyebrow">PERSONAL AUDIO WORKSTATION <span> / 001</span></p>
+            <h1>Shape your <em>sound.</em></h1>
+            <p class="intro-copy">A precision equalizer for the music you already own. Tune every frequency, compare profiles, and keep your audio on-device.</p>
+          </div>
+          <div class="intro-note"><span class="note-line"></span><span>10-BAND PARAMETRIC CONTROL<br />REAL-TIME SPECTRUM ANALYSIS</span></div>
+        </section>
+
+        <section class="player-layout" aria-label="Audio player and spectrum visualizer">
+          <article class="panel track-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">01 / SOURCE</p><h2>Now playing</h2></div>
+              <span class="panel-tag">LOCAL FILE</span>
+            </div>
+            <div class="drop-zone" id="drop-zone">
+              <div class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M4 16.5v3A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="drop-copy"><strong>Drop an audio file here</strong><span>or choose a file from your device</span></div>
+              <button class="button button-secondary" id="choose-file" type="button">CHOOSE FILE <span aria-hidden="true">＋</span></button>
+              <input id="file-input" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.opus" hidden />
+            </div>
+            <div class="track-meta" id="track-meta">
+              <div class="track-art" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M16 29V10l16-3v19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="11" cy="30" rx="5" ry="3.5" stroke="currentColor" stroke-width="1.8"/><ellipse cx="27" cy="27" rx="5" ry="3.5" stroke="currentColor" stroke-width="1.8"/></svg></div>
+              <div class="track-details"><strong id="track-name">No track loaded</strong><span id="track-subtitle">Your audio stays in this browser.</span></div>
+              <span class="track-duration" id="track-duration">--:--</span>
+            </div>
+            <audio id="audio-player" controls preload="metadata" aria-label="Audio playback controls"></audio>
+            <p class="player-hint" id="player-hint" role="status" aria-live="polite">Choose a file to activate the audio engine.</p>
+          </article>
+
+          <article class="panel visual-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">02 / ANALYSIS</p><h2>Frequency response</h2></div>
+              <span class="live-label"><span class="status-dot"></span> LIVE</span>
+            </div>
+            <div class="visualizer-wrap">
+              <canvas id="spectrum-canvas" aria-label="Live frequency spectrum visualizer" role="img"></canvas>
+              <div class="visualizer-overlay"><span>20 HZ</span><span>200 HZ</span><span>2 KHZ</span><span>20 KHZ</span></div>
+            </div>
+            <div class="visual-footer"><span>FFT SIZE <b>2048</b></span><span>ANALYSER <b>REAL-TIME</b></span><span>OUTPUT <b id="visual-output">READY</b></span></div>
+          </article>
+        </section>
+
+        <section class="panel equalizer-panel" aria-labelledby="equalizer-title">
+          <div class="eq-header">
+            <div class="panel-heading eq-title-wrap">
+              <div><p class="eyebrow">03 / TONE SHAPING</p><h2 id="equalizer-title">10-band equalizer</h2></div>
+              <span class="panel-tag">±12 DB RANGE</span>
+            </div>
+            <div class="eq-actions">
+              <button class="button button-ghost" id="reset-eq" type="button">RESET <span aria-hidden="true">↺</span></button>
+              <button class="button button-accent" id="bypass-eq" type="button" aria-pressed="false"><span class="button-state-dot"></span> PROCESSING ON</button>
+            </div>
+          </div>
+          <div class="eq-scale" aria-hidden="true"><span>+12</span><span>+6</span><span>0</span><span>−6</span><span>−12</span></div>
+          <div class="eq-bands" id="eq-bands" aria-label="Equalizer frequency bands"></div>
+          <div class="eq-axis" aria-hidden="true"><span>LOW FREQUENCY</span><span>FREQUENCY BAND / HZ</span><span>HIGH FREQUENCY</span></div>
+          <div class="eq-footer">
+            <div class="range-control"><label for="preamp-control">PREAMP</label><input id="preamp-control" type="range" min="-12" max="6" value="0" step="0.5" /><output id="preamp-value" for="preamp-control">0.0 dB</output></div>
+            <div class="range-control master-control"><label for="output-control">OUTPUT</label><input id="output-control" type="range" min="0" max="1" value="0.82" step="0.01" /><output id="output-value" for="output-control">82%</output></div>
+          </div>
+        </section>
+
+        <section class="bottom-layout">
+          <article class="panel presets-panel">
+            <div class="panel-heading"><div><p class="eyebrow">04 / QUICK PROFILES</p><h2>Presets</h2></div><span class="panel-tag">ONE-CLICK TUNING</span></div>
+            <div class="preset-grid" id="preset-grid"></div>
+          </article>
+          <article class="panel settings-panel">
+            <div class="panel-heading"><div><p class="eyebrow">05 / YOUR PROFILE</p><h2>Settings</h2></div><span class="panel-tag">JSON</span></div>
+            <p class="settings-copy">Save your curve as a portable profile, or load a profile you have exported before.</p>
+            <div class="settings-actions">
+              <button class="button button-secondary" id="export-settings" type="button"><span aria-hidden="true">↓</span> EXPORT PROFILE</button>
+              <button class="button button-ghost" id="import-settings" type="button"><span aria-hidden="true">↑</span> IMPORT PROFILE</button>
+              <input id="settings-input" type="file" accept="application/json,.json" hidden />
+            </div>
+            <p class="settings-status" id="settings-status" role="status" aria-live="polite">Changes are saved in this browser automatically.</p>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer"><span>WAVECRAFT <span class="brand-dot">.</span> AUDIO LAB</span><span>BUILT WITH THE WEB AUDIO API</span><a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noreferrer">TECHNICAL NOTES ↗</a></footer>
+    </div>
+  </body>
+</html>
